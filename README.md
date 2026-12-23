@@ -21,7 +21,7 @@ docker scout cves --only-severity=critical,high thingsboard/openjdk11:bullseye-s
 
 Build specific node version:
 ```bash
-mvn clean install -P push-docker-amd-arm-images -Dnode.version=16.20.2
+mvn clean install -P push-docker-amd-arm-images --projects=node -Dnode.version=24.24.0
 ``` 
 
 Build only specific node version on specific Debian codename
