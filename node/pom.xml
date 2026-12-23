@@ -33,6 +33,14 @@
     <properties>
         <main.dir>${basedir}/..</main.dir>
         <docker.name>node</docker.name>
+        <node.version>24.24.0</node.version>
+
+        <!-- override value from parent to use 'trixie-slim' (stable), the same Debian release as the openjdk21 and openjdk25 images -->
+        <debian.codename>trixie-slim</debian.codename>
+
+        <!-- override value from parent because there is no official Node.js 24 image for linux/arm/v7 -->
+        <docker.platform>linux/amd64,linux/arm64</docker.platform>
+
         <docker.push-arm-amd-image.phase>pre-integration-test</docker.push-arm-amd-image.phase>
         <docker.push-arm-amd-image-node-version-debian-codename.phase>pre-integration-test</docker.push-arm-amd-image-node-version-debian-codename.phase>
     </properties>
