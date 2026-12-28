@@ -31,7 +31,7 @@ mvn clean install -P push-docker-amd-arm-images -pl base -Ddebian.codename=trixi
 mvn clean install -P push-docker-amd-arm-images -pl base
 mvn clean install -P push-docker-amd-arm-images -pl openjdk17,openjdk25,node
 # Node.js 22 on bookworm: remove once all supported ThingsBoard lines use Node.js 24
-mvn clean install -P push-docker-amd-arm-images -pl node -Dnode.version=22.23.5 -Ddebian.codename=bookworm-slim -Ddocker.platform=linux/amd64,linux/arm64,linux/arm/v7 -Ddocker.push-arm-amd-image.phase=none
+mvn clean install -P push-docker-amd-arm-images,node22 -pl node
 
 set +x
 echo "$(date) Done. ${VERSION_TAG}"

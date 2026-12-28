@@ -7,6 +7,8 @@ docker buildx prune -af
 mvn clean install -P push-docker-amd-arm-images -pl base -Ddebian.codename=trixie-slim
 mvn clean install -P push-docker-amd-arm-images -pl base
 mvn clean install -P push-docker-amd-arm-images -pl '!base' -T4
+# Node.js 22 on bookworm: remove once all supported ThingsBoard lines use Node.js 24
+mvn clean install -P push-docker-amd-arm-images,node22 -pl node
 ```
 
 ### Vulnerability scan
@@ -26,7 +28,7 @@ mvn clean install -P push-docker-amd-arm-images --projects=node -Dnode.version=2
 
 Build only specific node version on specific Debian codename
 ```bash
-mvn clean install -P push-docker-amd-arm-images --projects=node -Dnode.version=16.20.2 -Ddebian.codename=bullseye-slim -Ddocker.push-arm-amd-image.phase=none -Ddocker.push-arm-amd-image-latest.phase=none
+mvn clean install -P push-docker-amd-arm-images --projects=node -Dnode.version=16.20.2 -Ddebian.codename=bullseye-slim -Ddocker.platform=linux/amd64,linux/arm64,linux/arm/v7 -Ddocker.push-arm-amd-image.phase=none -Ddocker.push-arm-amd-image-latest.phase=none
 ```
 
 Build specific haproxy-certbot version:
