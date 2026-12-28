@@ -33,6 +33,8 @@ mvn clean install -P push-docker-amd-arm-images -pl base -Ddebian.codename=trixi
 # Base image build below will use default Debian codename (from pom.xml's)
 mvn clean install -P push-docker-amd-arm-images -pl base
 mvn clean install -P push-docker-amd-arm-images -pl '!base,!openjdk11,!connectivity/coap'
+# Node.js 22 on bookworm: remove once all supported ThingsBoard lines use Node.js 24
+mvn clean install -P push-docker-amd-arm-images,node22 -pl node
 
 set +x
 echo "$(date) Done. ${VERSION_TAG}"

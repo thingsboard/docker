@@ -15,7 +15,7 @@
 # limitations under the License.
 #
 
-# Rebuilds only the images ThingsBoard runs on: base (trixie and bookworm), openjdk17, openjdk25 and node
+# Rebuilds only the images ThingsBoard runs on: base (trixie and bookworm), openjdk17, openjdk25 and node (24 on trixie and 22 on bookworm)
 
 set -e # exit on any error
 
@@ -30,6 +30,8 @@ docker buildx prune -af
 mvn clean install -P push-docker-amd-arm-images -pl base -Ddebian.codename=trixie-slim
 mvn clean install -P push-docker-amd-arm-images -pl base
 mvn clean install -P push-docker-amd-arm-images -pl openjdk17,openjdk25,node
+# Node.js 22 on bookworm: remove once all supported ThingsBoard lines use Node.js 24
+mvn clean install -P push-docker-amd-arm-images,node22 -pl node
 
 set +x
 echo "$(date) Done. ${VERSION_TAG}"

@@ -33,6 +33,14 @@
     <properties>
         <main.dir>${basedir}/..</main.dir>
         <docker.name>node</docker.name>
+        <node.version>24.24.0</node.version>
+
+        <!-- override value from parent to use 'trixie-slim' (stable), the same Debian release as the openjdk21 and openjdk25 images -->
+        <debian.codename>trixie-slim</debian.codename>
+
+        <!-- override value from parent because there is no official Node.js 24 image for linux/arm/v7 -->
+        <docker.platform>linux/amd64,linux/arm64</docker.platform>
+
         <docker.push-arm-amd-image.phase>pre-integration-test</docker.push-arm-amd-image.phase>
         <docker.push-arm-amd-image-node-version-debian-codename.phase>pre-integration-test</docker.push-arm-amd-image-node-version-debian-codename.phase>
     </properties>
@@ -108,6 +116,17 @@
         </plugins>
     </build>
     <profiles>
+        <!-- Node.js 22 on bookworm: remove once all supported ThingsBoard lines use Node.js 24 -->
+        <profile>
+            <id>node22</id>
+            <properties>
+                <node.version>22.23.5</node.version>
+                <debian.codename>bookworm-slim</debian.codename>
+                <docker.platform>linux/amd64,linux/arm64,linux/arm/v7</docker.platform>
+                <!-- do not overwrite the project version tag, which belongs to the default Node.js image -->
+                <docker.push-arm-amd-image.phase>none</docker.push-arm-amd-image.phase>
+            </properties>
+        </profile>
         <profile>
             <id>push-docker-image</id>
             <activation>
